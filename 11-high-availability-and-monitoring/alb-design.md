@@ -74,4 +74,4 @@ flowchart TD
 
 > [!NOTE]
 > **Project Scope & Limitations**  
-> This repository serves as a cloud architecture design exercise. No live AWS infrastructure (ALB, VPC, or EC2 instances) was provisioned or billed during this project.
+> This repository serves as a cloud architecture design exercise. No live AWS infrastructure (ALB, VPC, or EC2 instances) was provisioned or billed during this project. 
