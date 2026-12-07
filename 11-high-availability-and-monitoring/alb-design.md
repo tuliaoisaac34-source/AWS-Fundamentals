@@ -12,30 +12,30 @@
 
 ```mermaid
 flowchart TD
-    Internet((🌍 Internet))
+    Internet(("🌍 Internet"))
     
-    subgraph PublicLayer [Public Subnets - Multi-AZ]
-        ALB[⚖️ Application Load Balancer<br/>Listeners: HTTP 80 ➔ HTTPS 443<br/>SSL: AWS ACM Certificate]
+    subgraph PublicLayer["Public Subnets - Multi-AZ"]
+        ALB["⚖️ Application Load Balancer<br/>Listeners: HTTP 80 ➔ HTTPS 443<br/>SSL: AWS ACM Certificate"]
     end
 
-    TG[🎯 Target Group<br/>Protocol: HTTP :8080 | Health Check: /health]
+    TG["🎯 Target Group<br/>Protocol: HTTP :8080 | Health Check: /health"]
 
-    subgraph AZ1 [Availability Zone A]
-        subgraph PrivSubA [Private Subnet A]
-            EC2A[🖥️ EC2 App-A<br/>Port: TCP 8080]
+    subgraph AZ1["Availability Zone A"]
+        subgraph PrivSubA["Private Subnet A"]
+            EC2A["🖥️ EC2 App-A<br/>Port: TCP 8080"]
         end
     end
 
-    subgraph AZ2 [Availability Zone B]
-        subgraph PrivSubB [Private Subnet B]
-            EC2B[🖥️ EC2 App-B<br/>Port: TCP 8080]
+    subgraph AZ2["Availability Zone B"]
+        subgraph PrivSubB["Private Subnet B"]
+            EC2B["🖥️ EC2 App-B<br/>Port: TCP 8080"]
         end
     end
 
-    Internet -->|HTTPS :443 / HTTP :80| ALB
+    Internet -->|"HTTPS :443 / HTTP :80"| ALB
     ALB --> TG
-    TG -->|TCP :8080| EC2A
-    TG -->|TCP :8080| EC2B
+    TG -->|"TCP :8080"| EC2A
+    TG -->|"TCP :8080"| EC2B
 ```
 
 ### Step-by-Step Request Lifecycle
@@ -74,4 +74,4 @@ flowchart TD
 
 > [!NOTE]
 > **Project Scope & Limitations**  
-> This repository serves as a cloud architecture design exercise. No live AWS infrastructure (ALB, VPC, or EC2 instances) was provisioned or billed during this project. 
+> This repository serves as a cloud architecture design exercise. No live AWS infrastructure (ALB, VPC, or EC2 instances) was provisioned or billed during this project.
