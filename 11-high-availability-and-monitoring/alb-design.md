@@ -1,9 +1,8 @@
 # 🌐 Application Load Balancer (ALB) Architecture Design
 
-![AWS](https://shields.io)
-![Status](https://shields.io)
-![Security](https://shields.io)
-
+![AWS]
+![Status]
+![Security]
 > **Objective:** Design a highly available, internet-facing **Application Load Balancer (ALB)** that securely terminates TLS traffic and distributes requests across two EC2 application servers deployed in isolated private subnets across separate Availability Zones.
 
 ---
